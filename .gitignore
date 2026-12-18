@@ -9,3 +9,35 @@ CMakeLists.txt.user*
 .qt/
 *.qmlc
 *.jsc
+
+# Local copyrighted audio, lyrics, backups, and temporary audio AI environments
+Music/*.mp3
+Music/*.flac
+Music/*.wav
+Music/*.m4a
+Music/*.ogg
+Music/*.aac
+Music/*.jpg
+Music/*.png
+Music/*.lrc
+Music/.karaoke_stems/
+Music/*.tmp*
+Exports/
+_backup_music_orig/
+.venv_audio/
+tools/__pycache__/
+tools/stems/
+tools/review_sources/
+tools/audit_report.json
+test_run.log
+.venv_ppt/
+tools/ppt-master/
+Exports/.auralis_clipboard_poster.png
+_backup_audit_*/
+projects/
+
+# Local agent plugins & temporary diagnostic output
+.agent/
+*.tmp
+
+

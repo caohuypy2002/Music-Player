@@ -1,294 +1,222 @@
-# 🎵 Modern Music Player (Qt 6 QML & C++)
+<div align="center">
 
-<p align="center">
-  <img src="Icon/vinyl.png" width="128" height="128" alt="Music Player Logo"/>
-</p>
+<img src="Icon/vinyl.png" width="96" height="96" alt="AURALIS Logo" />
 
-<p align="center">
-  <strong>A high-performance, elegant, and modern desktop audio player built with Qt 6, QML, and Modern C++.</strong><br>
-  Inspired by the sleek user experiences of YouTube Music and Spotify, featuring responsive animations, an expandable YouTube-style volume controller, a 5-band equalizer with live visualizer, and instant reactive playlist synchronization.
-</p>
+# AURALIS
 
-<p align="center">
-  <a href="https://github.com/caohuypy2002/Music-Player/stargazers"><img src="https://img.shields.io/github/stars/caohuypy2002/Music-Player?style=for-the-badge&color=blue" alt="Stars"/></a>
-  <a href="https://github.com/caohuypy2002/Music-Player/network/members"><img src="https://img.shields.io/github/forks/caohuypy2002/Music-Player?style=for-the-badge&color=teal" alt="Forks"/></a>
-  <a href="https://github.com/caohuypy2002/Music-Player/issues"><img src="https://img.shields.io/github/issues/caohuypy2002/Music-Player?style=for-the-badge&color=red" alt="Issues"/></a>
-  <a href="https://www.qt.io/"><img src="https://img.shields.io/badge/Qt-6.6%2B%20%2F%206.9-41CD52?style=for-the-badge&logo=qt&logoColor=white" alt="Qt 6"/></a>
-  <a href="https://isocpp.org/"><img src="https://img.shields.io/badge/C%2B%2B-17%20%2F%2020-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" alt="C++"/></a>
-  <a href="https://cmake.org/"><img src="https://img.shields.io/badge/Build-CMake%20%7C%20Ninja-064F8C?style=for-the-badge&logo=cmake&logoColor=white" alt="CMake"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License"/></a>
-</p>
+**Hyper-Analog Hi-Fi Turntable & 32-Bit Float Audio Studio for Desktop**
 
----
+[![Qt](https://img.shields.io/badge/Qt-6.10-41CD52?style=for-the-badge&logo=qt&logoColor=white)](https://www.qt.io/)
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](https://isocpp.org/)
+[![QML & GLSL](https://img.shields.io/badge/QML_%26_GLSL-SceneGraph-38BDF8?style=for-the-badge)](#architecture)
+[![DSP Engine](https://img.shields.io/badge/DSP-32--Bit_Float-F59E0B?style=for-the-badge)](#core-capabilities)
+[![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)](#quick-start--build)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
 
-## 📑 Table of Contents
-- [✨ Key Features](#-key-features)
-- [📸 User Interface Showcase](#-user-interface-showcase)
-- [🏛️ Architectural Overview](#️-architectural-overview)
-- [🧩 Technical Deep-Dive & Engineering Highlights](#-technical-deep-dive--engineering-highlights)
-- [⌨️ Keyboard Shortcuts](#️-keyboard-shortcuts)
-- [📂 Project Directory Structure](#-project-directory-structure)
-- [🚀 Getting Started & Build Instructions](#-getting-started--build-instructions)
-  - [Prerequisites](#prerequisites)
-  - [Building via CMake & Ninja](#building-via-cmake--ninja)
-  - [Building via Qt Creator](#building-via-qt-creator)
-- [🔮 Roadmap & Future Enhancements](#-roadmap--future-enhancements)
-- [👨‍💻 Author & Acknowledgements](#-author--acknowledgements)
-- [📜 License](#-license)
+[Overview](#why-auralis) ·
+[Visual Showcase](#visual-showcase) ·
+[Architecture](#architecture) ·
+[Capabilities](#core-capabilities) ·
+[Shortcuts](#keyboard-shortcuts) ·
+[Quick Start](#quick-start--build) ·
+[Diagnostics](#automated-verification--cli-tools) ·
+[Roadmap](#roadmap--v20-auralis-atelier)
+
+<br/>
+
+<img src="docs/screenshots/hero-dark-turntable.png" alt="AURALIS Cockpit Dark Turntable View" width="100%" />
+
+</div>
 
 ---
 
-## ✨ Key Features
+## Why AURALIS?
 
-### 🎧 Core Audio & Playback Engine
-* **Universal Format Support:** Smooth playback of MP3, WAV, FLAC, M4A, AAC, and OGG powered by `QtMultimedia` (`QMediaPlayer` + `QAudioOutput`).
-* **Playback Modes:** Shuffle (random non-repeating algorithm) and Single-track Loop / Auto-replay with automatic mutual exclusion.
-* **Granular Playback Rate Control:** On-the-fly speed adjustments from `0.5x`, `0.75x`, `1.0x`, `1.25x`, `1.5x`, to `2.0x`.
-* **Precision Seek Bar:** YouTube-style hover ghost preview, real-time floating timestamp tooltip, and drag-and-drop seek synchronization.
+Most desktop music players force a choice between sterile streaming wrappers and utilitarian spreadsheet UIs. **AURALIS** pairs tactile analog hardware craftsmanship with studio-grade C++17 audio engineering inside a GPU-accelerated Qt 6.10 cockpit:
 
-### 🔊 YouTube-Style Expandable Volume Bar
-* **Expandable Horizontal Slider:** Expands horizontally when hovering over the speaker button and collapses automatically after interaction.
-* **Volume Tooltip:** Floating badge displaying exact volume percentage (0% – 100%).
-* **Scroll-Wheel Volume Modulation:** Scroll the mouse wheel anywhere over the speaker or slider to step volume up/down by 5%.
-* **Smart Mute Toggle:** One-click mute toggle that memorizes previous non-zero volume and restores it seamlessly.
-
-### 🎚️ Equalizer & Dancing Spectrum Visualizer
-* **5-Band Audio Equalizer:** Custom frequency gain adjustment spanning `60Hz` (Sub-bass), `230Hz` (Bass), `910Hz` (Mid), `3.6kHz` (High), and `14kHz` (Treble) from `-12dB` to `+12dB`.
-* **Preset Profiles:** Instant audio presets for **Flat**, **Bass Boost**, **Rock**, **Pop**, **Vocal**, and **Electronic**.
-* **Dancing Spectrum Visualizer:** Real-time animated rhythmic frequency bars reacting to playback state.
-
-### ❤️ Smart Playlist & Reactive Favorite System
-* **Instant Two-Way Synchronization:** Liking a song from either the main player screen or the playlist row immediately updates both views in real-time with smooth scale bounce animations.
-* **Favorite Filter & Counter:** Filter the playlist to display only favorite tracks with live badge count (`Favorites (3)` vs `Playlist (9)`).
-* **Non-Overlapping Flex Layout:** Robust `RowLayout` preventing UI overflow issues.
-* **Polished Empty State:** Friendly contextual empty-state placeholder (`💔 No favorites yet`) with quick instructions.
-* **Quick Song Removal & Native File Import:** Add individual or multiple audio files directly via native system file pickers, or remove songs with one click.
-
-### ℹ️ Comprehensive Metadata & System Integration
-* **Asynchronous Tag Extraction:** Reads ID3 Title, Artist, Album, and embedded cover art in the background without audio stutter.
-* **Song Details Inspection:** Dialog displaying Track Title, Artist, Duration, Audio Format, File Size in MB, and Full File System Path.
-* **Native File Explorer Integration:** Click any location link or button to reveal the file directly in Windows Explorer.
+- **Tactile Analog Hardware Physics:** Switch effortlessly between **Direct Drive**, **Elastic Belt Drive**, and **Mag-Lev Frictionless** turntables (with Quartz strobe ring, stylus cueing, micro-cam oscilloscope, and vinyl scratching), **C-90 Cassette**, **10.5" Open-Reel Tape**, and **3D Gatefold Cover** stages.
+- **Uncompromised Signal Path (Bit-Exact Direct ↔ 32-Bit Float Studio DSP):** Play pure audio untouched (`BIT-EXACT DIRECT`) with a 1-click badge reset, or route through an isolated real-time `DspAudioWorker` WASAPI bus featuring pre-DSP ReplayGain headroom protection, 1954 RIAA phono EQ, 12AX7 triode tube warmth, Jiles-Atherton magnetic tape hysteresis, and EBU R128 loudness normalization.
+- **Intelligent Playback & GPU Instrumentation:** Hardware-accelerated `QSGGeometryNode` Oscilloscope & Goniometer (`FREEZE`, `1x/2x/4x`, 72-bin Peak-Hold, live True Peak dB & Momentary LUFS), GLSL shader backdrops (`living_backdrop.frag`, `ferrofluid_stage.frag`), **4-Pillar Smart AutoMix** with WSOLA Keylock + Camelot Wheel harmonic flow, and 100 Hz word-synced Enhanced LRC karaoke.
 
 ---
 
-## 📸 User Interface Showcase
+## Visual Showcase
 
-| Main Player Interface | Equalizer & Audio FX |
-| :---: | :---: |
-| Sleek glassmorphism backdrop with album art, track details, action bar, and YouTube-style volume slider. | 5-band slider equalizer, preset pills, and rhythmic dancing spectrum visualizer. |
-
-| Playlist & Live Favorites Filter | Song Details Dialog |
-| :---: | :---: |
-| Interactive playlist with album thumbnails, active track indicator, and 1-click favorite syncing. | Detailed ID3 metadata, technical file format, file size, and Explorer shortcut. |
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/braun-daylight-hud.png" alt="Braun Daylight Theme and Live Telemetry HUD" />
+      <p align="center"><em><b>Braun Daylight Theme &amp; Live Telemetry HUD</b> — Warm anodized light mode (1-click <code>Shift+D</code> toggle) with real-time Platter RPM, Crest Factor, Headroom, RMS, and Camelot key/BPM badge.</em></p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/studio-scope-gpu.png" alt="C++ GPU Phosphor Scope and Goniometer" />
+      <p align="center"><em><b>C++ GPU Phosphor Scope (<code>GpuScopeItem</code>)</b> — Dual-channel Oscilloscope &amp; Goniometer with <code>FREEZE</code> hold, <code>1x / 2x / 4x</code> timebase, 72-bin polar <code>PEAK</code> envelope, Correlation meter, True Peak (dB), and Momentary LUFS.</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/playlist-quick-filters.png" alt="Smart Playlist with Quick Filter Chips" />
+      <p align="center"><em><b>Smart Playlist &amp; Quick Filter Chips</b> — Instant filtering across <code>Tất cả</code>, <code>Yêu thích</code>, <code>Karaoke AI</code>, and <code>Sôi động &gt;115</code> with live Camelot harmonic codes, BPM badges, and album art cache.</em></p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/gallery-coverflow-3d.png" alt="Interactive 3D Cover Flow Gallery" />
+      <p align="center"><em><b>3D Cover Flow &amp; Album Art Wall</b> — Interactive 3D album carousel with mood filtering (<code>Sôi động</code>, <code>Chill đêm</code>, <code>Yêu thích</code>) and dynamic rotating artwork backdrop.</em></p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/cinema-ferrofluid-3d.png" alt="Fullscreen Cinema Party Stage with 3D GLSL Ferrofluid" width="78%" />
+      <p align="center"><em><b>Fullscreen Cinema Party Stage (3D GLSL Ferrofluid)</b> — Audio-reactive magnetic fluid shader paired with word-synced karaoke lyrics, ambient mood toggles, and instant Lyric Poster export.</em></p>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 🏛️ Architectural Overview
-
-The application adopts a **Hybrid C++ / QML Architecture** adhering to clean separation of concerns:
+## Architecture
 
 ```mermaid
-flowchart TD
-    subgraph UI_Layer["🎨 QML Presentation Layer (Qt Quick 6)"]
-        Main["Main.qml\n(Main Stage & Controls)"]
-        Vol["VolumeBar.qml\n(YouTube Expandable Slider)"]
-        PlayList["PlaylistView.qml\n(Reactive Playlist & Filter)"]
-        Eq["EqualizerView.qml\n(5-Band EQ & Visualizer)"]
-        Info["SongInfoDialog.qml\n(Metadata Inspector)"]
-        Menu["MoreMenu.qml\n(Speed & Library Tools)"]
-        KB["KeyboardFunction.qml\n(Desktop Hotkeys)"]
-    end
-
-    subgraph Backend_Layer["⚙️ Modern C++ Core (Qt Core & Multimedia)"]
-        ML["MusicLoader (C++ Backend)"]
-        MP["QMediaPlayer & QAudioOutput"]
-        QSetFav["QSet<QString> m_favorites\n(Persistent in QSettings)"]
-        MetaMap["QMap<QString, SongMeta>\n(Cached Title, Artist, Pixmap)"]
-        CI["CustomImage (QQuickPaintedItem)\n(High-Performance Pixmap Rendering)"]
-    end
-
-    Main -->|Bindings & Signals| ML
-    Vol -->|setVolume / volumeChanged| ML
-    PlayList -->|toggleFavorite / favoriteRevision| ML
-    Eq -->|Audio Presets & FX| ML
-    Info -->|currentTitle, currentFileSize...| ML
-    Menu -->|setPlaybackRate, ScanMusicFiles| ML
-    KB -->|Hotkeys| ML
-    ML --> MP
-    ML --> QSetFav
-    ML --> MetaMap
-    CI -->|Direct Pixmap Paint| ML
+flowchart LR
+    UI["QML Cockpit UI (Main.qml / HeroDeckStage / Panels)"] --> ML["MusicLoader (Dual-Deck / MIR AutoMix / ELRC)"]
+    ML -->|Direct Bypass| QAO["QAudioOutput (Bit-Exact Direct)"]
+    ML -->|DSP Routed + Pre-DSP ReplayGain| DSP["AudioDspEngine (DspAudioWorker 32-bit Float WASAPI)"]
+    DSP -->|Lock-Free PCM Ring Buffer| SCOPE["GpuScopeItem (QSGGeometryNode 60fps)"]
+    ML -->|Artwork & Audio Envelopes| SHADER["GLSL Shaders (living_backdrop / ambient_mesh / ferrofluid)"]
+    CLI["Offline Mastering CLI (Demucs + MMS_FA)"] -->|ELRC, MIR JSON, AI Stems| ML
 ```
 
 ---
 
-## 🧩 Technical Deep-Dive & Engineering Highlights
+## Core Capabilities
 
-### 1. Solving QML Delegate Non-Reactivity (`favoriteRevision` Pattern)
-* **The Problem:** In QML `ListView` delegates, calling a C++ `Q_INVOKABLE` method like `musicLoader.isFavorite(modelData)` inside a property binding does **not** create a reactive engine dependency because the method lacks a property notification signal. When favorites changed, existing delegates remained static.
-* **The Solution:** We architected the **Reactive Property Revisioning Pattern**:
-  ```cpp
-  // MusicLoader.h
-  Q_PROPERTY(int favoriteRevision READ favoriteRevision NOTIFY favoriteChanged)
-  int favoriteRevision() const { return m_favoriteRevision; }
-  ```
-  Inside `PlaylistView.qml`:
-  ```qml
-  readonly property bool isFav: {
-      if (!musicLoader) return false;
-      var _rev = musicLoader.favoriteRevision; // Forces QML engine dependency tracking!
-      return musicLoader.isFavorite(modelData);
-  }
-  ```
-  Whenever `favoriteChanged` is emitted, `favoriteRevision` increments, triggering instant re-evaluation across all active delegate instances.
+### Audio Purity & 32-Bit Studio DSP (`AudioDspEngine`)
+- **Bit-Exact Direct & 1-Click Signal Reset:** Clicking the console source badge (`DSP STUDIO 32-BIT` / `BIT-EXACT DIRECT`) or triggering `applyVibeScene(3)` resets all DSP, tube, EQ, and tape effects back to pure Bit-Exact playback.
+- **Pre-DSP ReplayGain Headroom & Anti-Click WASAPI Guard:** ReplayGain linear scaling (`setInputReplayGain`) is applied upstream of DSP stages to protect hot-mastered tracks from internal clipping, paired with a `750 ms` WASAPI sink buffer, `150 ms` prefill, and `256`-sample fade-in ramps across Float, Int32, and Int16 output paths.
+- **5-Band Biquad EQ & Sound Lab:** Precision peaking IIR filters (`60 Hz`, `230 Hz`, `910 Hz`, `3.6 kHz`, `14 kHz`, `-12 dB` to `+12 dB`) plus `Slowed + Reverb`, `Nightcore`, `Lo-Fi Radio`, and `Car Bass` acoustic modes.
+- **Hyper-Analog Stage:** **1954 RIAA** phono pre-amp curve, **4-Mode Cartridge Selector** (`AUTO`, `WARM 2M Red`, `WIDE MC Shibata`, `CLUB Concorde DJ`), **12AX7 Triode** tube harmonic saturation, and **Jiles-Atherton Tape Hysteresis** (`Type I / II / IV` formulations, `15 IPS / C-90` head-bump, Wow/Flutter, Azimuth drift, Dynamic Dolby B).
+- **Dual-Engine Karaoke & Ambient Soundscapes:** Combines pre-computed **Demucs** AI vocal-removal stems with a **Zero-Phase LR4** center-channel cancellation fallback, alongside procedural **Rain**, **Cafe**, **Fireplace**, and **Vinyl Crackle** ambiance and **-14 LUFS EBU R128** loudness normalization.
 
-### 2. High-Performance Album Art with `CustomImage`
-* Rather than incurring heavy disk I/O converting images to temporary files or base64 data URLs, album covers are extracted into `QPixmap` in C++ and rendered directly onto the QML scene graph using `QQuickPaintedItem` (`customimage.cpp`).
+### 4-Pillar Smart AutoMix & MIR Intelligence (`MusicLoader`)
+- **Harmonic MIR Catalog (`Music/automix_metadata.json`):** Stores analyzed BPM, musical key, **Camelot Wheel** index, beat offset, intro/outro cues, and last vocal boundary per track.
+- **Dual-Deck Crossfade & Bass-Swap:** True 32-bit dual-deck PCM mixing with symmetric 2-way DJ Bass-Swap crossover, Stereo **WSOLA** pitch keylock, and Camelot Harmonic Flow playlist optimization.
+- **Navigation & Discovery:** Interactive **Smart Song Map** with Chorus Jump (`J`), **4 persistent Hot Cues** (`1–4` / `Shift+1–4`), **A-B Loop**, and the **Sonic Galaxy** constellation map (`X`) with **Sonic Twins** recommendations.
 
-### 3. Asynchronous Metadata Extraction
-* Audio files are scanned asynchronously using headless secondary `QMediaPlayer` instances. Metadata changes trigger UI cache updates without blocking the audio thread or causing UI jank.
+### GPU Instruments & Visual Craft
+- **C++ SceneGraph Oscilloscope (`GpuScopeItem`):** Dual-channel L/R Oscilloscope and polar Goniometer rendered via `QSGGeometryNode` with `FREEZE` hold, `1x / 2x / 4x` timebase zoom, 72-bin polar `PEAK` envelope hold, and live **Correlation**, **True Peak (dB)**, and **Momentary LUFS** telemetry.
+- **GLSL Shader Stages:** Compiled Qt 6 shader pipeline (`shaders/living_backdrop.frag`, `shaders/ambient_mesh.frag`, `shaders/ferrofluid_stage.frag`) powering rotating blurred album-cover backdrops, frosted glass surfaces, and 3D audio-reactive ferrofluid visuals.
+- **Multi-Surface Desktop Experience:** **6 Studio Themes** with instant Day/Night toggle (`Shift+D`), **100 Hz Enhanced LRC** word-synced karaoke (full Unicode & Vietnamese diacritic support), Always-on-Top **Floating Desktop Lyrics** (`G`), **Mini Dock** (`D`), **Command Palette** (`Ctrl+K`), **Quick Tour** (`?`), and **Win32 System Tray + Global Media Hotkeys**.
 
 ---
 
-## ⌨️ Keyboard Shortcuts
+## Keyboard Shortcuts
 
-Enjoy complete hands-on-keyboard media control:
-
-| Key | Action | Description |
-| :---: | :---: | :--- |
-| <kbd>Space</kbd> | **Play / Pause** | Toggle between playback and pause states |
-| <kbd>→</kbd> | **Next Track** | Skip forward to the next song in the playlist |
-| <kbd>←</kbd> | **Previous Track** | Jump back to the previous track |
-| <kbd>↑</kbd> | **Volume Up** | Increment volume by +5% |
-| <kbd>↓</kbd> | **Volume Down** | Decrement volume by -5% |
-| <kbd>M</kbd> | **Mute / Unmute** | Toggle audio mute (restores prior volume level) |
-| <kbd>F</kbd> or <kbd>L</kbd> | **Favorite / Like** | Toggle favorite status for the currently playing song |
-| <kbd>P</kbd> | **Toggle Playlist** | Open or dismiss the Playlist window |
-| <kbd>E</kbd> | **Toggle Equalizer** | Open or dismiss the Equalizer & Audio FX window |
-
----
-
-## 📂 Project Directory Structure
-
-```plaintext
-MusicPlayer/
-├── CMakeLists.txt              # Primary CMake build configuration
-├── Resource.qrc                # Qt Resource bundle (Assets, SVGs, PNGs)
-├── .gitignore                  # Git exclusion rules (build dirs, user configs)
-├── README.md                   # Comprehensive project documentation
-│
-├── C++ Backend Core:
-│   ├── main.cpp                # Application entrypoint & QML engine setup
-│   ├── musicloader.h           # MusicLoader controller header & reactive properties
-│   ├── musicloader.cpp         # Audio playback, playlist logic & QSettings persistence
-│   ├── customimage.h           # Custom QQuickPaintedItem for QPixmap painting
-│   └── customimage.cpp         # Direct paint pipeline implementation
-│
-├── QML User Interface:
-│   ├── Main.qml                # Main application window & responsive layout
-│   ├── CustomButton.qml        # Reusable animated button component with hover effects
-│   ├── ProgressBar.qml         # Seek bar with hover timestamp preview & smooth scrubbing
-│   ├── VolumeBar.qml           # YouTube-style expandable volume slider & mute button
-│   ├── PlaylistView.qml        # Smart playlist window with favorite filters & empty states
-│   ├── EqualizerView.qml       # 5-band frequency equalizer with animated visualizer
-│   ├── MoreMenu.qml            # Popup menu for playback rate & library options
-│   ├── SongInfoDialog.qml      # Technical metadata inspector & Explorer integration
-│   └── KeyboardFunction.qml    # Desktop hotkey handler
-│
-├── Icon/                       # Vector & raster UI assets
-│   ├── autoplay.svg
-│   ├── equalizer.svg
-│   ├── heart.svg
-│   ├── heart-filled.svg
-│   ├── mute.png
-│   ├── next-track.svg
-│   ├── pause.svg
-│   ├── play.svg
-│   ├── playlist.svg
-│   ├── plus.svg
-│   ├── repeat.svg
-│   ├── rose-petals.svg
-│   ├── shuffle.svg
-│   ├── threedotvertical.svg
-│   ├── vinyl.png
-│   └── volume.svg
-│
-└── Music/                      # Default local audio sample directory
-```
+| Shortcut | Action | Shortcut | Action |
+| :--- | :--- | :--- | :--- |
+| `Space` | Play / Pause | `E` | Toggle Studio DSP Suite |
+| `Left` / `Right` | Previous / Next Track | `H` | Toggle Telemetry HUD |
+| `Up` / `Down` | Volume ±5% | `P` | Toggle Playlist Drawer |
+| `M` | Mute / Unmute | `D` | Toggle Floating Mini Dock |
+| `S` / `R` | Toggle Shuffle / Cycle Repeat | `Shift + D` | Instant Day / Night Theme Toggle |
+| `F` | Toggle Favorite | `G` | Toggle Floating Desktop Lyrics |
+| `T` | Cycle Hero Deck Stage | `B` | Step A-B Loop (`Set A` → `Set B` → `Off`) |
+| `L` | Toggle Lyrics Stage | `J` | Jump to Song Chorus |
+| `C` | Toggle Cover Gallery Wall | `1–4` / `Shift+1–4` | Trigger / Clear Hot Cues `C1–C4` |
+| `X` | Toggle Sonic Galaxy Map | `[` / `]` | Adjust Lyric Sync Latency ±25 ms |
+| `Ctrl + K` | Open Command Palette | `?` / `Ctrl + Q` | Quick Tour / Quit Application |
 
 ---
 
-## 🚀 Getting Started & Build Instructions
+## Quick Start & Build
 
 ### Prerequisites
-* **C++ Compiler:** Supporting C++17 or C++20 (GCC/MinGW 11.2+, Clang 13+, or MSVC 2019+).
-* **Qt Framework:** Qt 6.6 or higher (Qt 6.9.3 recommended) with the following modules installed:
-  * `Qt Quick`
-  * `Qt Multimedia`
-  * `Qt Core`
-* **Build Tools:** CMake 3.16+ and Ninja (recommended).
+- **OS:** Windows 10 / 11 (x64)
+- **Toolchain:** Qt **6.10.0** (`llvm-mingw_64`), **CMake ≥ 3.16**, **Ninja**
+- **Qt6 Modules:** `Core`, `Quick`, `Multimedia`, `QuickControls2`, `Widgets`, `ShaderTools`, `Svg`
+- **Optional (Offline AI Mastering CLI):** Python 3.11+ with `.venv_audio` (`demucs`, `torchaudio`, `ffmpeg`)
+
+### Configure, Build & Launch (PowerShell)
+
+```powershell
+git clone https://github.com/caohuypy2002/Music-Player.git
+cd Music-Player
+
+# Prepend Qt 6.10.0 LLVM-MinGW & build tools to PATH
+$env:PATH = "C:\Qt\6.10.0\llvm-mingw_64\bin;C:\Qt\Tools\llvm-mingw1706_64\bin;C:\Qt\Tools\CMake_64\bin;C:\Qt\Tools\Ninja;" + $env:PATH
+
+# Configure & Build (Debug or Release)
+cmake -B build/Desktop_Qt_6_10_0_llvm_mingw_64_bit-Debug -G Ninja -DCMAKE_PREFIX_PATH="C:/Qt/6.10.0/llvm-mingw_64"
+cmake --build build/Desktop_Qt_6_10_0_llvm_mingw_64_bit-Debug --parallel
+
+# Run QML Static Linter
+cmake --build build/Desktop_Qt_6_10_0_llvm_mingw_64_bit-Debug --target appASSIGMENT_MusicPlayer_qmllint
+
+# Launch AURALIS
+.\build\Desktop_Qt_6_10_0_llvm_mingw_64_bit-Debug\appASSIGMENT_MusicPlayer.exe
+```
+
+Place your audio tracks (`.mp3`, `.flac`, `.wav`, `.m4a`, `.aac`, `.ogg`) and optional `.lrc` lyric files in `Music/`.
 
 ---
 
-### Building via CMake & Ninja
+## Automated Verification & CLI Tools
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/caohuypy2002/Music-Player.git
-   cd Music-Player
-   ```
+```powershell
+# Run full C++ Engine, DSP, Physics & Scope diagnostic suites (logs written to test_run.log)
+.\build\Desktop_Qt_6_10_0_llvm_mingw_64_bit-Debug\appASSIGMENT_MusicPlayer.exe --run-dsp-tests --run-analog-tests
 
-2. **Configure the project:**
-   ```bash
-   cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="C:/Qt/6.9.3/llvm-mingw_64"
-   ```
-   *(Replace `"C:/Qt/6.9.3/llvm-mingw_64"` with the actual path to your Qt 6 installation directory).*
+# Capture headless UI verification screenshots
+.\build\Desktop_Qt_6_10_0_llvm_mingw_64_bit-Debug\appASSIGMENT_MusicPlayer.exe `
+  --screenshot docs/screenshots/verify.png --theme 0 --eq-tab 4 --track 9 --seek 15 --width 1280 --height 760
 
-3. **Compile the executable:**
-   ```bash
-   cmake --build build --config Release
-   ```
+# Optional AI Mastering, Demucs Karaoke Stem & ELRC Alignment CLI
+.\.venv_audio\Scripts\python.exe tools\verify_mastered_library.py
+.\.venv_audio\Scripts\python.exe tools\make_karaoke_instrumental.py --audio "Music/Track.mp3"
+.\.venv_audio\Scripts\python.exe tools\master_track.py --audio "Music/New Track.mp3" --lrc "coarse.lrc" --refresh-automix --verify-library
+```
 
-4. **Run the application:**
-   ```bash
-   # On Windows
-   ./build/appASSIGMENT_MusicPlayer.exe
-   ```
+<details>
+<summary>Diagnostic Suites Included in <code>--run-dsp-tests --run-analog-tests</code></summary>
 
----
+- **Core Engine & Parity (`TC-ENG-01`..`26`, `TC-GALAXY-01`):** Library discovery, Fisher-Yates shuffle bag, LRU cover cache, Enhanced LRC word/line sync, A-B Loop, ReplayGain peak-safe math, Dual-Deck AutoMix pre-warm, Camelot setlist optimizer, Win32 global hotkeys, 6-theme cycle, Song Map & Hot Cues.
+- **32-Bit DSP Math (`TC-DSP-01`..`14`):** Sub/mid/treble frequency isolation, NaN/silence immunity, 5-band peaking IIR EQ, ambient synthesis, C1 limiter & Hermite resampler, AutoMix DJ Bass-Swap HPF, WSOLA keylock, zero-phase LR4 vocal cut, Jiles-Atherton hysteresis + Dolby B, and mechanical foley + WASAPI tail guard.
+- **Hyper-Analog & SceneGraph (`TC-PHYS-*`, `TC-AUDIO-*`, `TC-SCOPE-01`, `TC-UX-01`, `TC-PERF-*`):** Direct/Belt/Mag-Lev spin-up & coasting curves, 1954 RIAA curve, 12AX7 harmonics, 4-mode cartridge response, GPU Scope `TP`/`LUFS`/correlation bounds, and layout resize latency tracking.
 
-### Building via Qt Creator
-
-1. Open **Qt Creator**.
-2. Select **File** > **Open File or Project...** and select `CMakeLists.txt`.
-3. Choose your desired Qt 6 Desktop Kit (e.g., *Desktop Qt 6.9.3 LLVM-MinGW 64-bit*).
-4. Click **Configure Project**.
-5. Press <kbd>Ctrl</kbd> + <kbd>R</kbd> to build and run!
+</details>
 
 ---
 
-## 🔮 Roadmap & Future Enhancements
+## Project Structure
 
-- [ ] **Synchronized Lyrics (.LRC):** Real-time synced karaoke-style lyrics display.
-- [ ] **Online Stream Playback:** Support streaming audio from direct HTTP/HTTPS URLs and internet radio.
-- [ ] **System Tray Integration:** Minimize to notification area with mini background playback controls.
-- [ ] **Theme Customizer:** Light, Dark, Cyberpunk, and custom glassmorphism color accent pickers.
-- [ ] **Cross-Platform Audio Effects:** Deep DSP equalizer filters utilizing native Qt Audio APIs.
+```text
+MusicPlayer/
+├── CMakeLists.txt                   # Qt 6.10 CMake + Ninja build & shader compilation
+├── Resource.qrc                     # Embedded icons & SVG assets
+├── main.cpp                         # Application entry, CLI test/screenshot runner, QML setup
+├── musicloader.h / .cpp             # Dual-deck controller, MIR AutoMix, ELRC parser, LRU cache
+├── audiodspengine.h / .cpp          # Isolated 32-bit float WASAPI DSP worker & analog physics
+├── gpuscopeitem.h / .cpp            # C++ QSGGeometryNode GPU Oscilloscope & Goniometer
+├── customimage.h / .cpp             # QQuickPaintedItem & circular turntable hit mask
+├── traycontroller.h / .cpp          # Win32 System Tray & Global Media Hotkeys
+├── waveformworker.h / .cpp          # Asynchronous PCM waveform envelope worker
+├── shaders/                         # GLSL shaders (living_backdrop, ambient_mesh, ferrofluid_stage)
+├── *.qml                            # Modular cockpit views (Main, HeroDeckStage, CassetteDeckView, ...)
+├── docs/screenshots/                # Verified UI showcase captures
+├── tools/                           # Python AI mastering, Demucs stem separation & MMS_FA alignment CLI
+├── specs/                           # Feature specifications & design records
+└── .specify/                        # Spec Kit SDD memory, templates, and bug reports
+```
 
 ---
 
-## 👨‍💻 Author & Acknowledgements
+## Roadmap — v2.0 "Auralis Atelier"
 
-* **Author:** [Cao Huy](https://github.com/caohuypy2002)
-* **Framework:** Powered by the incredible [Qt Project](https://www.qt.io/)
-* **Icons:** Designed with love, styled after YouTube Music and modern design systems.
+- [ ] **4-Stem Interactive Live Mixer:** Real-time sample-locked `Vocals / Drums / Bass / Instruments` faders and cross-deck mashups.
+- [ ] **Multi-Folder SQLite Hi-Res Library:** Fast indexed scanning of external `FLAC / WAV / ALAC / M4A / MP3` folders.
+- [ ] **100% GPU SceneGraph Migration:** Replace remaining QML `Canvas` gauges with `QSGGeometryNode` renderers (`< 4 ms` resize target).
+- [ ] **Standalone Windows Installer:** Self-contained Release distribution with bundled Qt runtime and audio file associations.
 
 ---
 
-## 📜 License
+## License
 
-This project is licensed under the **MIT License** — feel free to use, modify, and distribute for educational and commercial purposes. See the [LICENSE](LICENSE) file for details.
-
-<p align="center">
-  Made with ❤️ by <a href="https://github.com/caohuypy2002">Cao Huy</a>
-</p>
+Released under the **MIT License** — Copyright (c) 2026 Cao Huy. See [LICENSE](LICENSE) for full terms.

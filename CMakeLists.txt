@@ -3,16 +3,16 @@ cmake_minimum_required(VERSION 3.16)
 project(ASSIGMENT_MusicPlayer VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_AUTOMOC ON)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set (CMAKE_AUTORCC ON)
-set (CMAKE_AUTOUIC ON)
-find_package(Qt6 REQUIRED COMPONENTS Quick Multimedia)
-find_package(Qt6 REQUIRED COMPONENTS Core Multimedia)
-find_package(Qt6 REQUIRED COMPONENTS Core)
+set(CMAKE_AUTORCC ON)
+set(CMAKE_AUTOUIC ON)
 
+find_package(Qt6 REQUIRED COMPONENTS Core Quick Multimedia QuickControls2 Widgets ShaderTools Svg)
 
 qt_add_executable(appASSIGMENT_MusicPlayer
     main.cpp
+    Resource.qrc
 )
 
 qt_add_qml_module(appASSIGMENT_MusicPlayer
@@ -20,21 +20,54 @@ qt_add_qml_module(appASSIGMENT_MusicPlayer
     VERSION 1.0
     QML_FILES
         Main.qml
-        RESOURCES
-        QML_FILES CustomButton.qml
-        QML_FILES ProgressBar.qml
-        RESOURCES
-        RESOURCES
-        RESOURCES Icon/vinyl.png Icon/rose-petals.svg Icon/autoplay.svg Icon/equalizer.svg Icon/heart.svg Icon/heart-filled.svg Icon/next-track.svg Icon/pause.svg Icon/play.svg Icon/playlist.svg Icon/plus.svg Icon/repeat.svg Icon/shuffle.svg Icon/threedotvertical.svg Icon/volume.svg Icon/mute.png
-        RESOURCES Resource.qrc
-        SOURCES musicloader.h musicloader.cpp
-        QML_FILES VolumeBar.qml
-        SOURCES customimage.h customimage.cpp
-        QML_FILES PlaylistView.qml
-        QML_FILES EqualizerView.qml
-        QML_FILES MoreMenu.qml
-        QML_FILES SongInfoDialog.qml
-        QML_FILES KeyboardFunction.qml
+        AppIcon.qml
+        FrostedSurface.qml
+        CrossfadeArt.qml
+        AmbientBackdrop.qml
+        HeroDeckStage.qml
+        CassetteDeckView.qml
+        StudioHudBar.qml
+        ControlConsolePanel.qml
+        CustomButton.qml
+        ProgressBar.qml
+        VolumeBar.qml
+        PlaylistView.qml
+        EqualizerView.qml
+        MoreMenu.qml
+        SongInfoPanel.qml
+        KeyboardFunction.qml
+        LiveLyricsStage.qml
+        PlaylistPanel.qml
+        EqualizerPanel.qml
+        SpectrumVisualizer.qml
+        VuMeterVisualizer.qml
+        StylusMicroCamView.qml
+        MiniDockWindow.qml
+        DesktopLyricBar.qml
+        CommandPalette.qml
+        WeatherParticlesOverlay.qml
+        CoverGalleryStage.qml
+        CinemaStageOverlay.qml
+        DynamicIslandToast.qml
+        LyricShareModal.qml
+        QuickTourOverlay.qml
+        MarqueeText.qml
+        PlayingBarsIcon.qml
+        PhosphorScopeVisualizer.qml
+        SonicGalaxyStage.qml
+    SOURCES
+        musicloader.h
+        musicloader.cpp
+        customimage.h
+        customimage.cpp
+        gpuscopeitem.h
+        gpuscopeitem.cpp
+        audiodspengine.h
+        audiodspengine.cpp
+        traycontroller.h
+        traycontroller.cpp
+        waveformworker.h
+        waveformworker.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
@@ -49,11 +82,26 @@ set_target_properties(appASSIGMENT_MusicPlayer PROPERTIES
 )
 
 target_link_libraries(appASSIGMENT_MusicPlayer
-    PRIVATE Qt6::Quick Qt6::Multimedia
+    PRIVATE Qt6::Core Qt6::Quick Qt6::Multimedia Qt6::QuickControls2 Qt6::Widgets Qt6::ShaderTools Qt6::Svg
 )
-target_link_libraries(appASSIGMENT_MusicPlayer PRIVATE Qt6::Core Qt6::Multimedia
+if (WIN32)
+    target_link_libraries(appASSIGMENT_MusicPlayer PRIVATE user32)
+endif()
+
+if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(appASSIGMENT_MusicPlayer PRIVATE $<$<CONFIG:Debug>:-Og> $<$<NOT:$<CONFIG:Debug>>:-O2> -fno-math-errno)
+elseif (MSVC)
+    target_compile_options(appASSIGMENT_MusicPlayer PRIVATE $<$<NOT:$<CONFIG:Debug>>:/O2>)
+endif()
+
+qt_add_shaders(appASSIGMENT_MusicPlayer "app_shaders"
+    BASE "shaders"
+    PREFIX "/shaders"
+    FILES
+        shaders/ambient_mesh.frag
+        shaders/living_backdrop.frag
+        shaders/ferrofluid_stage.frag
 )
-target_link_libraries(appASSIGMENT_MusicPlayer PRIVATE Qt6::Core)
 
 include(GNUInstallDirs)
 install(TARGETS appASSIGMENT_MusicPlayer

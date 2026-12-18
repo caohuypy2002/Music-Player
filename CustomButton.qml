@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Effects
 
 Item {
     id: rootButton
@@ -15,6 +16,7 @@ Item {
     property alias containsMouse: controlArea.containsMouse
     property real iconSize: 22
     property real iconRotation: 0
+    property bool isLight: false
 
     signal clicked()
     signal entered()
@@ -25,7 +27,9 @@ Item {
         id: bgCircle
         anchors.fill: parent
         radius: Math.min(width, height) / 2
-        color: controlArea.pressed ? "#40ffffff" : (controlArea.containsMouse ? "#20ffffff" : "transparent")
+        color: controlArea.pressed
+               ? (rootButton.isLight ? "#2E0F172A" : "#40ffffff")
+               : (controlArea.containsMouse ? (rootButton.isLight ? "#180F172A" : "#20ffffff") : "transparent")
 
         Behavior on color {
             ColorAnimation { duration: 120 }
@@ -40,6 +44,11 @@ Item {
         height: rootButton.iconSize
         rotation: rootButton.iconRotation
         opacity: controlArea.pressed ? 0.6 : (controlArea.containsMouse ? 0.85 : 1.0)
+        layer.enabled: rootButton.isLight
+        layer.effect: MultiEffect {
+            colorization: 1.0
+            colorizationColor: "#0F172A"
+        }
 
         Behavior on opacity {
             NumberAnimation { duration: 100 }

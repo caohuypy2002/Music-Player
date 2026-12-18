@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Effects
 
 Item {
     id: rootVolume
@@ -7,6 +8,10 @@ Item {
     property bool isDragging: false
     property bool isHovered: false
     property real lastNonZeroVolume: 0.5
+    property color accentColor: "#38bdf8"
+    property bool isLight: false
+    readonly property bool isMuted: Boolean(musicLoader && (musicLoader.muted || musicLoader.volume <= 0.005))
+    readonly property real displayVolume: isMuted ? 0.0 : (musicLoader ? Math.max(0, Math.min(1, musicLoader.volume)) : 0.0)
     readonly property bool isExpanded: isHovered || isDragging
 
     implicitWidth: sliderContainer.width + speakerBtn.width
@@ -25,11 +30,14 @@ Item {
 
     function toggleMute() {
         if (!musicLoader) return
-        if (musicLoader.volume > 0) {
-            lastNonZeroVolume = musicLoader.volume
-            musicLoader.setVolume(0)
+        if (musicLoader.muted) {
+            if (musicLoader.volume <= 0.005) {
+                musicLoader.setVolume(lastNonZeroVolume > 0.01 ? lastNonZeroVolume : 0.5)
+            }
+            musicLoader.setMuted(false)
         } else {
-            musicLoader.setVolume(lastNonZeroVolume > 0 ? lastNonZeroVolume : 0.5)
+            if (musicLoader.volume > 0.005) lastNonZeroVolume = musicLoader.volume
+            musicLoader.setMuted(true)
         }
     }
 
@@ -40,7 +48,7 @@ Item {
         // 1. YouTube-style Expandable Horizontal Slider
         Item {
             id: sliderContainer
-            width: rootVolume.isExpanded ? 76 : 0
+            width: rootVolume.isExpanded ? 64 : 0
             height: 36
             clip: false
             opacity: rootVolume.isExpanded ? 1.0 : 0.0
@@ -53,27 +61,27 @@ Item {
                 NumberAnimation { duration: 150 }
             }
 
-            // Floating Tooltip %
+            // Clean Tooltip % (Placed neatly below slider track, completely within card)
             Rectangle {
                 id: tooltip
-                anchors.bottom: trackBg.top
-                anchors.bottomMargin: 8
-                anchors.horizontalCenter: thumb.horizontalCenter
-                width: tooltipText.implicitWidth + 10
-                height: 18
-                radius: 4
-                color: "#dd1e1022"
-                border.color: "#40ffffff"
-                border.width: 1
+                anchors.top: trackBg.bottom
+                anchors.topMargin: 3
+                x: Math.max(0, Math.min(parent.width - width, rootVolume.displayVolume * parent.width - width / 2))
+                width: tooltipText.implicitWidth + 8
+                height: 13
+                radius: 3
+                color: "#ee0c1018"
+                border.color: "#405575"
+                border.width: 0.8
                 visible: rootVolume.isExpanded
                 z: 10
 
                 Text {
                     id: tooltipText
                     anchors.centerIn: parent
-                    text: musicLoader ? Math.round(musicLoader.volume * 100) + "%" : "0%"
+                    text: rootVolume.isMuted ? "MUTE" : (Math.round(rootVolume.displayVolume * 100) + "%")
                     color: "white"
-                    font.pixelSize: 10
+                    font.pixelSize: 9
                     font.bold: true
                 }
             }
@@ -85,7 +93,7 @@ Item {
                 width: parent.width
                 height: 4
                 radius: 2
-                color: "#50ffffff"
+                color: rootVolume.isLight ? "#2C0F172A" : "#50ffffff"
 
                 // Active Volume Level
                 Rectangle {
@@ -93,9 +101,9 @@ Item {
                     anchors.left: parent.left
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
-                    width: parent.width * (musicLoader ? Math.max(0, Math.min(1, musicLoader.volume)) : 0)
+                    width: parent.width * rootVolume.displayVolume
                     radius: 2
-                    color: "#ffffff"
+                    color: rootVolume.isLight ? "#0F172A" : "#ffffff"
 
                     Behavior on width {
                         enabled: !rootVolume.isDragging
@@ -111,7 +119,7 @@ Item {
                     width: sliderMouseArea.containsMouse || rootVolume.isDragging ? 12 : 8
                     height: width
                     radius: width / 2
-                    color: "#ffffff"
+                    color: rootVolume.isLight ? "#0F172A" : "#ffffff"
 
                     Behavior on width {
                         NumberAnimation { duration: 100 }
@@ -132,6 +140,7 @@ Item {
                     if (!musicLoader || sliderContainer.width <= 0) return
                     var clampedX = Math.max(0, Math.min(sliderContainer.width, mouseX))
                     var newVol = clampedX / sliderContainer.width
+                    if (musicLoader.muted && newVol > 0.01) musicLoader.setMuted(false)
                     musicLoader.setVolume(newVol)
                 }
 
@@ -166,7 +175,9 @@ Item {
                     collapseTimer.stop()
                     rootVolume.isHovered = true
                     var step = wheel.angleDelta.y > 0 ? 0.05 : -0.05
-                    musicLoader.setVolume(Math.max(0.0, Math.min(1.0, musicLoader.volume + step)))
+                    var nextVol = Math.max(0.0, Math.min(1.0, musicLoader.volume + step))
+                    if (musicLoader.muted && nextVol > 0.01) musicLoader.setMuted(false)
+                    musicLoader.setVolume(nextVol)
                     collapseTimer.restart()
                 }
             }
@@ -178,7 +189,7 @@ Item {
             width: 36
             height: 36
             radius: 18
-            color: speakerBtnArea.containsMouse ? "#20ffffff" : "transparent"
+            color: speakerBtnArea.containsMouse ? (rootVolume.isLight ? "#180F172A" : "#20ffffff") : "transparent"
 
             Behavior on color {
                 ColorAnimation { duration: 120 }
@@ -190,8 +201,13 @@ Item {
                 width: 22
                 height: 22
                 fillMode: Image.PreserveAspectFit
-                source: (musicLoader && musicLoader.volume > 0) ? "qrc:/Icon/volume.svg" : "qrc:/Icon/mute.png"
+                source: (!rootVolume.isMuted) ? "qrc:/Icon/volume.svg" : "qrc:/Icon/mute.png"
                 opacity: speakerBtnArea.pressed ? 0.6 : 1.0
+                layer.enabled: Boolean(rootVolume.isLight)
+                layer.effect: MultiEffect {
+                    colorization: 1.0
+                    colorizationColor: "#0F172A"
+                }
             }
 
             MouseArea {
@@ -220,7 +236,9 @@ Item {
                     collapseTimer.stop()
                     rootVolume.isHovered = true
                     var step = wheel.angleDelta.y > 0 ? 0.05 : -0.05
-                    musicLoader.setVolume(Math.max(0.0, Math.min(1.0, musicLoader.volume + step)))
+                    var nextVol = Math.max(0.0, Math.min(1.0, musicLoader.volume + step))
+                    if (musicLoader.muted && nextVol > 0.01) musicLoader.setMuted(false)
+                    musicLoader.setVolume(nextVol)
                     collapseTimer.restart()
                 }
             }

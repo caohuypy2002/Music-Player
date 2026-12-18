@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1200 600">
+  <defs>
+    <!-- Ultra-Realistic 3D Twill Carbon Fiber Matrix Pattern -->
+    <pattern id="carbonTwill" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#040609" />
+      <!-- Weave blocks row 1 -->
+      <polygon points="0,0 8,0 4,4 0,4" fill="#0b0f17" />
+      <polygon points="8,0 16,0 12,4 4,4" fill="#151d2c" />
+      <polygon points="12,4 16,0 16,8 12,8" fill="#080c13" />
+      <!-- Weave blocks row 2 -->
+      <polygon points="0,8 8,8 4,12 0,12" fill="#151d2c" />
+      <polygon points="8,8 16,8 12,12 4,12" fill="#0b0f17" />
+      <polygon points="4,4 12,4 8,8 0,8" fill="#1a2538" />
+      <polygon points="12,4 16,8 16,12 12,12" fill="#0e1420" />
+      <!-- Weave blocks row 3 -->
+      <polygon points="0,12 8,12 4,16 0,16" fill="#080c13" />
+      <polygon points="4,12 12,12 8,16 0,16" fill="#121a28" />
+      <polygon points="12,12 16,12 16,16 12,16" fill="#1a2538" />
+      <!-- Specular Carbon Sheen Highlights -->
+      <line x1="0" y1="0" x2="16" y2="16" stroke="#ffffff" stroke-width="0.35" stroke-opacity="0.04" />
+      <line x1="8" y1="0" x2="16" y2="8" stroke="#ffffff" stroke-width="0.35" stroke-opacity="0.05" />
+      <line x1="0" y1="8" x2="8" y2="16" stroke="#ffffff" stroke-width="0.35" stroke-opacity="0.05" />
+    </pattern>
+
+    <!-- Technical HUD Grid (Aerospace & Supercar Telemetry Grid) -->
+    <pattern id="hudGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#ffffff" stroke-width="0.5" stroke-opacity="0.02" />
+      <circle cx="0" cy="0" r="1" fill="#ffffff" fill-opacity="0.06" />
+    </pattern>
+
+    <!-- Edge Vignette to keep outer edges deep obsidian and center luminous -->
+    <radialGradient id="cockpitVignette" cx="50%" cy="50%" r="68%">
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="85%" stop-color="#07090e" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95" />
+    </radialGradient>
+    <mask id="vignetteMask">
+      <rect width="1200" height="600" fill="url(#cockpitVignette)" />
+    </mask>
+
+    <!-- Linear metallic gradient for bezel trims -->
+    <linearGradient id="metallicBezel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25" />
+      <stop offset="35%" stop-color="#ffffff" stop-opacity="0.06" />
+      <stop offset="70%" stop-color="#000000" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.18" />
+    </linearGradient>
+  </defs>
+
+  <!-- 1. Authentic Carbon Fiber Twill Background (Silky Velvety Composite Finish) -->
+  <rect width="1200" height="600" fill="url(#carbonTwill)" opacity="0.45" />
+
+  <!-- 2. Technical Aerospace Grid Overlay (Delicate Telemetry Guidelines) -->
+  <rect width="1200" height="600" fill="url(#hudGrid)" opacity="0.25" />
+
+  <!-- 3. TURNTABLE CHRONO GAUGE CLUSTER (Center: cx=280, cy=300) -->
+  <g id="turntableCluster">
+    <!-- Outer Precision Tachometer Calibration Ring (r=252) -->
+    <circle cx="280" cy="300" r="252" fill="none" stroke="#ffffff" stroke-width="1.0" stroke-opacity="0.10" stroke-dasharray="1 7" />
+    <circle cx="280" cy="300" r="256" fill="none" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.08" />
+
+    <!-- Major Degree Graduation Marks (Every 30 deg on r=252) -->
+    <g stroke="#ffffff" stroke-opacity="0.30" stroke-width="1.5">
+      <!-- 0 deg (East) -->
+      <line x1="532" y1="300" x2="540" y2="300" />
+      <!-- 90 deg (South) -->
+      <line x1="280" y1="552" x2="280" y2="560" />
+      <!-- 180 deg (West) -->
+      <line x1="28" y1="300" x2="20" y2="300" />
+      <!-- 270 deg (North) -->
+      <line x1="280" y1="48" x2="280" y2="40" />
+      <!-- 45 deg angles -->
+      <line x1="458" y1="478" x2="464" y2="484" />
+      <line x1="102" y1="478" x2="96" y2="484" />
+      <line x1="102" y1="122" x2="96" y2="116" />
+      <line x1="458" y1="122" x2="464" y2="116" />
+    </g>
+
+    <!-- Speed & Telemetry Micro-Labels on Gauge Ring (Rendered dynamically in QML HUD) -->
+  </g>
+
+  <!-- 4. COCKPIT HORIZON & AERODYNAMIC FLOW CURVES (Across center to right) -->
+  <g id="aerodynamicHorizons" stroke-linecap="round">
+    <!-- Upper Cabin Dynamic Flow Arc -->
+    <path d="M 480 180 C 620 130, 850 140, 1160 110" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.08" />
+    <path d="M 490 195 C 640 148, 860 156, 1160 125" fill="none" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.04" stroke-dasharray="10 6" />
+
+    <!-- Center Stage Acoustic Horizon Line -->
+    <path d="M 520 300 C 660 300, 780 270, 1160 270" fill="none" stroke="#ffffff" stroke-width="0.8" stroke-opacity="0.06" />
+    <circle cx="520" cy="300" r="2.5" fill="#ffffff" fill-opacity="0.15" />
+    <circle cx="1160" cy="270" r="2" fill="#ffffff" fill-opacity="0.15" />
+
+    <!-- Lower Cabin Aerodynamic Flow Arc -->
+    <path d="M 480 430 C 650 470, 880 450, 1160 480" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.08" />
+    <path d="M 500 445 C 665 484, 890 464, 1160 494" fill="none" stroke="#ffffff" stroke-width="0.6" stroke-opacity="0.04" stroke-dasharray="8 6" />
+  </g>
+
+  <!-- 6. Outer Cockpit Edge Bezel & Precision Corner Chamfers -->
+  <g id="cockpitEdgeFrame">
+    <!-- Subtle 1px Outer Inset Border -->
+    <rect x="10" y="10" width="1180" height="580" rx="8" fill="none" stroke="#ffffff" stroke-width="0.75" stroke-opacity="0.08" />
+    <!-- Fine corner chamfer accents -->
+    <line x1="10" y1="35" x2="35" y2="10" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.20" />
+    <line x1="1190" y1="35" x2="1165" y2="10" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.20" />
+    <line x1="10" y1="565" x2="35" y2="590" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.20" />
+    <line x1="1190" y1="565" x2="1165" y2="590" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.20" />
+  </g>
+</svg>
